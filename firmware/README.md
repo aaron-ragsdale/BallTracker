@@ -1,4 +1,4 @@
-# Motor-control interface (Rev A)
+# Motor-control interface (Rev A/B)
 
 This is the design contract for subsequent firmware development, not a completed motor-control implementation.
 
@@ -14,8 +14,11 @@ This is the design contract for subsequent firmware development, not a completed
 | NC right limit | 19 |
 | Optional I2C SDA | 21 |
 | Optional I2C SCL | 22 |
+| Input-rail sense (Rev B only) | 34 |
 
 Both limits read LOW with normally-closed switches healthy, HIGH on limit/open wire. STBY has a hardware 10 kΩ pulldown; leave it LOW and PWM zero until initialization and explicit user arming. A motor-side physical cutoff switch interrupts VM independently.
+
+For Rev B, GPIO34 is ADC1 and sees the input rail through a 100k/47k divider and a 100nF filter. Reconstruct voltage using calibrated ADC reading × 147/47. Test a motor-disable threshold near 4.5V with hysteresis, filtered measurements and the selected chemistry. This input monitors the *6V boost output* for a LiPo source, not cell voltage; independent cell protection is mandatory. Leave ADC sensing disabled for Rev A. J11 must be removed, J7 open and source disconnected before USB programming on Rev B.
 
 ## Initial software progression
 

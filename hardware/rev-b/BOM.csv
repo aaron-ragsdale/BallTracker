@@ -1,0 +1,30 @@
+References,Quantity,Part,Specification,Example or note
+J1 J2,2,Female socket strip,1x15 2.54mm,ESP32 25.64mm row spacing
+J3 J4,2,Female socket strip,1x8 2.54mm,TB6612FNG 15.24mm nominal row spacing
+J5,1,Keyed JST-XH vertical header,B6B-XH-A 6-pin 2.50mm,Motor and encoder harness
+J6,1,Keyed JST-XH vertical header,B2B-XH-A 2-pin 2.50mm,Nominal 6V input
+J7,1,Keyed JST-PH vertical header,B2B-PH-K 2-pin 2.00mm,Motor cutoff incompatible with J6
+J8,1,Keyed JST-XH vertical header,B3B-XH-A 3-pin 2.50mm,NC limits
+J9,1,Keyed JST-XH vertical header,B4B-XH-A 4-pin 2.50mm,Optional I2C
+J10,1,Female socket strip,1x3 2.54mm,Pololu #2836 fixed 5V buck-boost module
+J11,1,Male header + removable shorting shunt,1x2 2.54mm >=1A DC rated,Remove for USB programming
+C1,1,Radial electrolytic,220uF 16V D8 P2.5mm,Observe polarity
+C2,1,Radial electrolytic,100uF 10V D6.3 P2.5mm,Observe polarity
+C3,1,Ceramic disc,100nF >=16V P2.5mm,3.3V bypass
+C4,1,Radial electrolytic,47uF 16V D6.3 P2.5mm,Regulator input bypass observe polarity
+C5,1,Ceramic disc,100nF >=16V P2.5mm,Input-voltage ADC filter
+R6,1,Axial resistor,100k 1% 1/4W vertical P2.54mm,Upper ADC divider
+R7,1,Axial resistor,47k 1% 1/4W vertical P2.54mm,Lower ADC divider
+R1 R2 R3 R4 R5,5,Axial resistor,10k 1/4W vertical P2.54mm,STBY pull-down; encoder and limit pull-ups
+MOD1,1,ESP32-WROOM-32 30-pin board,25.64mm row spacing,Existing PassRing compatible board
+MOD3,1,Pololu S9V11F5 #2836 5V fixed buck-boost,7.6x11.4mm 1x3 header VIN GND VOUT,Only replace with correctly wired 5V regulator
+MOD2,1,TB6612FNG breakout,2x8 2.54mm 15.24mm nominal rows,Maker's Pet compatible pin order verify fit
+M1,1,6V N20 DC gearmotor quadrature encoder,<=0.8A stall at 6V; 3.3V encoder logic,Pololu 5138 reference; budget equivalents only after verification
+SW0,1,External master power SPST switch,>=2A DC rated,Upstream of J6 with fuse
+SW1,1,External motor power SPST switch,>=2A DC rated,Connect to J7
+SW2 SW3,2,Normally closed limit switches,NC dry contacts,Connect to J8
+F1,1,External inline fuse + holder,1.5A target; match wiring and supply,Not onboard
+PS1,1,Nominal 6V source,4 alkaline AAA OR protected LiPo + suitable external 6V boost OR current-limited 6V bench supply,Target 4.5–6.6V operating/validation; bench source >=2A
+HARNESS,1 set,JST-XH housings crimp contacts and motor adapter,XH 6p 2p 3p 4p and PH 2p,Verify pinout before crimping
+C6,1,Ceramic motor suppression capacitor,100nF >=16V,Optional across motor terminals not PCB
+H1 H2 H3 H4,4,M3 insulating standoffs and hardware,3.2mm PCB holes,Mechanics

@@ -1,0 +1,8 @@
+VBAT_IN: C4-1, J10-1, J6-1, J7-1, R6-1 [PASS]
+VMOTOR: C1-1, J3-1, J7-2 [PASS]
++5V_REG: J10-3, J11-1 [PASS]
++5V: C2-1, J1-15, J11-2 [PASS]
+VBAT_SENSE: C5-1, J1-4, R6-2, R7-1 [PASS]
+All expected ground returns and 3.3V logic connections [PASS]
+Power rails are distinct in PCB netlist; regulator and jumpers bridge them only externally.
+Hardware voltage, current, isolation under USB, and dynamic load behavior still require physical testing.
